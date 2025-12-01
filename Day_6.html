@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Fullscreen Card</title>
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+        background-color: #fff0f6;
+        position: relative;
+    }
+
+    #title {
+        position: fixed;
+        top: 20%;
+        width: 100%;
+        text-align: center;
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #d81b60;
+        text-shadow: 0 0 10px #d81b60;
+        z-index: 9999;
+    }
+
+    #message {
+        position: fixed;
+        top: 40%;
+        width: 100%;
+        text-align: center;
+        font-size: 1.2em;
+        color: #880e4f;
+        line-height: 1.5em;
+        z-index: 9999;
+    }
+
+    #surpriseBtn, #loveBtn {
+        z-index: 9999;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 1em;
+        font-weight: bold;
+    }
+
+    #surpriseBtn {
+        position: fixed;
+        top: 60%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background-color: #f48fb1;
+    }
+
+    #popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        max-width: 400px;
+        background-color: #fce4ec;
+        padding: 20px;
+        border-radius: 12px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    #popup h2 {
+        color: #d81b60;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    #popup p {
+        color: #880e4f;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    #loveBtn {
+        padding: 10px 20px;
+        background-color: #f06292;
+    }
+
+    .floating {
+        position: fixed;
+        font-size: 1.5em;
+        pointer-events: none;
+        user-select: none;
+        z-index: 9998;
+    }
+</style>
+</head>
+<body>
+
+<div id="title">💖 Happy Birthday My King 💖</div>
+<div id="message">One day, one boy met me<br>who was completely stranger to me<br>and now He is my King🤴 & I am<br>his Queen👸.</div>
+<button id="surpriseBtn">Something for you, Click Me 💌</button>
+
+<div id="popup">
+    <h2>🎂 Happy Birthday, MY FOREVER 🎂</h2>
+    <p>You are the one who made me<br>belive in true love & loyalty. 💖</p>
+    <button id="loveBtn">I Love You 💕</button>
+</div>
+
+<script>
+const colors = ['#ec407a','#f06292','#f48fb1','#ad1457'];
+
+// Floating Hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating');
+    heart.textContent = '♥';
+    heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.top = 100 + 'vh';
+    heart.style.fontSize = (15+Math.random()*20) + 'px';
+    document.body.appendChild(heart);
+
+    let speed = 0.5 + Math.random()*1;
+    function animate() {
+        let top = parseFloat(heart.style.top);
+        top -= speed;
+        if(top < -10) {
+            heart.style.left = Math.random()*100 + 'vw';
+            top = 100;
+        }
+        heart.style.top = top + 'vh';
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+for(let i=0;i<30;i++) createHeart();
+
+// Title Glow
+setInterval(() => {
+    const title = document.getElementById('title');
+    title.style.color = colors[Math.floor(Math.random()*colors.length)];
+    title.style.textShadow = `0 0 10px ${title.style.color}`;
+},400);
+
+const surpriseBtn = document.getElementById('surpriseBtn');
+const popup = document.getElementById('popup');
+const loveBtn = document.getElementById('loveBtn');
+
+function spawnKisses() {
+    for(let i=0;i<6;i++){
+        const kiss = document.createElement('div');
+        kiss.classList.add('floating');
+        const emojis = ['😘','💋','😍','🥰'];
+        kiss.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        kiss.style.left = (20 + Math.random()*60) + 'vw';
+        kiss.style.top = (40 + Math.random()*20) + 'vh';
+        kiss.style.fontSize = (24+Math.random()*10) + 'px';
+        kiss.style.color = colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(kiss);
+
+        let speed = 1 + Math.random();
+        function animate() {
+            let top = parseFloat(kiss.style.top);
+            top -= speed;
+            if(top < -5) kiss.remove();
+            else {
+                kiss.style.top = top + 'vh';
+                requestAnimationFrame(animate);
+            }
+        }
+        animate();
+    }
+}
+
+// Make buttons work on both desktop and mobile
+['click','touchstart'].forEach(ev => {
+    surpriseBtn.addEventListener(ev, () => { popup.style.display = 'flex'; });
+    loveBtn.addEventListener(ev, () => { popup.style.display = 'none'; spawnKisses(); });
+});
+</script>
+</body>
+</html>
